@@ -13,6 +13,12 @@ const settingsSchema = new mongoose.Schema(
       default: 'RMK Cars and Bikes',
       maxlength: 120,
     },
+    ownerName: {
+      type: String,
+      trim: true,
+      default: 'Prop R Krishnaprabhu MBA',
+      maxlength: 120,
+    },
     tagline: {
       type: String,
       trim: true,

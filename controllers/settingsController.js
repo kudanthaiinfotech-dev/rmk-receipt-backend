@@ -19,6 +19,7 @@ const updateSettings = async (req, res, next) => {
   try {
     const allowedFields = [
       'businessName',
+      'ownerName',
       'tagline',
       'address',
       'phone',
