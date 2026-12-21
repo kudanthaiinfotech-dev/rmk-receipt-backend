@@ -11,6 +11,8 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const receiptRoutes = require('./routes/receiptRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const settingsRoutes = require('./routes/settingsRoutes');
+const signatureRoutes = require('./routes/signatureRoutes');
 
 const {
   notFound,
@@ -70,7 +72,7 @@ app.use(
 );
 
 // Body parsers
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
@@ -110,6 +112,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/receipts', receiptRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/signatures', signatureRoutes);
 
 // 404 handler
 app.use(notFound);
@@ -117,5 +121,12 @@ app.use(notFound);
 // Global error handler
 app.use(errorHandler);
 
-// Export Express app for Vercel serverless deployment
+// Start local dev server when executed directly; export app for Vercel serverless
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`RMK Backend server running on port ${PORT}`);
+  });
+}
+
 module.exports = app;

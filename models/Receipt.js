@@ -20,6 +20,12 @@ const partySchema = new mongoose.Schema(
       trim: true,
       maxlength: 25,
     },
+    aadharNumber: {
+      type: String,
+      trim: true,
+      default: '',
+      maxlength: 20,
+    },
   },
   { _id: false }
 );
@@ -114,6 +120,11 @@ const receiptSchema = new mongoose.Schema(
         required: [true, 'Transaction type is required'],
         index: true,
       },
+      estimateAmount: {
+        type: Number,
+        min: 0,
+        default: null,
+      },
       agreedAmount: {
         type: Number,
         required: [true, 'Agreed amount is required'],
@@ -141,6 +152,22 @@ const receiptSchema = new mongoose.Schema(
         maxlength: 100,
       },
     },
+    signatures: {
+  sellerSignature: {
+    type: mongoose.Schema.Types.Mixed,
+    default: '',
+  },
+
+  buyerSignature: {
+    type: mongoose.Schema.Types.Mixed,
+    default: '',
+  },
+
+  authorizedSignature: {
+    type: mongoose.Schema.Types.Mixed,
+    default: '',
+  },
+},
   },
   {
     timestamps: true,
